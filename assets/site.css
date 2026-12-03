@@ -1,0 +1,59 @@
+/* ASDF Enterprise — redesign layer on top of Tailwind */
+section[id], article[id] { scroll-margin-top: 6rem; }
+.bg-grid {
+  background-image: linear-gradient(rgba(148,163,184,.09) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148,163,184,.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+}
+.text-gradient { background: linear-gradient(90deg, #60a5fa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.touch-target { min-height: 44px; min-width: 44px; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Header nav: active link while scrolling */
+header nav a.nav-active { color: #1e60f2; }
+
+/* Protocol marquee */
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Gentle float on hero chips */
+.float-slow { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+
+/* Reveal on scroll (content stays visible without JS) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* How-it-works connector line (desktop) */
+@media (min-width: 1024px) {
+  .flow-line { position: relative; }
+  .flow-line::before { content: ""; position: absolute; top: 3.25rem; left: 4rem; right: 4rem; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96,165,250,.5), transparent); }
+}
+
+/* Industry tabs */
+.ind-tab { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; padding: .75rem 1rem; border-radius: 1rem;
+  border: 1px solid #e2e8f0; background: #fff; color: #334155; text-align: left; transition: all .2s ease; min-height: 44px; }
+.ind-tab:hover { border-color: #93c5fd; }
+.ind-tab-icon { width: 2.5rem; height: 2.5rem; border-radius: .75rem; display: flex; align-items: center; justify-content: center; background: #eff6ff; color: #1e60f2; transition: all .2s ease; }
+.ind-tab-arrow { opacity: 0; transform: translateX(-4px); transition: all .2s ease; }
+.ind-tab[aria-selected="true"] { background: #eff6ff; border-color: #1e60f2; color: #0b192e; box-shadow: 0 10px 24px -14px rgba(30,96,242,.6); }
+.ind-tab[aria-selected="true"] .ind-tab-icon { background: #1e60f2; color: #fff; }
+.ind-tab[aria-selected="true"] .ind-tab-arrow { opacity: 1; transform: none; color: #1e60f2; }
+.ind-tab:focus-visible { outline: 3px solid rgba(30,96,242,.35); outline-offset: 2px; }
+.swap-in { animation: swapIn .45s ease; }
+@keyframes swapIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Industry-solutions jump chips */
+.sol-chip.chip-active { background: #0b192e; color: #fff; border-color: #0b192e; }
+.sol-chip.chip-active span { color: #93c5fd; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .float-slow, .swap-in { animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
